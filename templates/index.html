@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <header class="page-header">
+        <h1>Dashboard</h1>
+    </header>
+
+    {% for message in get_flashed_messages() %}
+        <p class="message">{{ message }}</p>
+    {% endfor %}
+
+    <section class="stats" aria-label="Dashboard statistics">
+        <div class="card">
+            <h2>Total Students</h2>
+            <p>{{ count }}</p>
+        </div>
+        <div class="card">
+            <h2>Class Average</h2>
+            <p>{{ class_average }}%</p>
+        </div>
+        <div class="card">
+            <h2>Highest Average</h2>
+            <p>{{ highest_average }}%</p>
+        </div>
+        <div class="card">
+            <h2>Pass Rate</h2>
+            <p>{{ pass_rate }}%</p>
+        </div>
+    </section>
+
+    <section class="panel" id="performance-chart">
+        <h2>Average Score by Subject</h2>
+        <div class="dashboard-chart">
+            <canvas
+                id="subject-average-chart"
+                data-chart='{{ subject_chart_data | tojson | forceescape }}'
+                role="img"
+                aria-label="Bar chart showing the average student score for each subject">
+            </canvas>
+        </div>
+        <p class="chart-error" id="subject-average-chart-error" role="status" hidden></p>
+    </section>
+    <section class="panel" id="gender-chart">
+        <h2>Average Score by Gender</h2>
+        <div class="dashboard-chart">
+            <canvas
+                id="gender-average-chart"
+                data-chart='{{ gender_chart_data | tojson | forceescape }}'
+                role="img"
+                aria-label="Horizontal bar chart showing average student scores for female and male students">
+            </canvas>
+        </div>
+        <p class="chart-error" id="gender-average-chart-error" role="status" hidden></p>
+    </section>
+{% endblock %}
+
+{% block scripts %}
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js@3.8.0/dist/chart.min.js"></script>
+    <script defer src="/static/dashboard_chart.js"></script>
+{% endblock %}

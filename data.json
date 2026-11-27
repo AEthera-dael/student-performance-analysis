@@ -1,0 +1,38 @@
+[
+  {
+    "id": 2,
+    "name": "Divine Rajia",
+    "mathematics": 98,
+    "english": 96,
+    "science": 78,
+    "computer": 96,
+    "gender": "Female"
+  },
+  {
+    "id": 4,
+    "name": "Easy",
+    "mathematics": 100,
+    "english": 100,
+    "science": 1,
+    "computer": 40,
+    "gender": "Male"
+  },
+  {
+    "id": 6,
+    "name": "ben",
+    "mathematics": 80,
+    "english": 75,
+    "science": 70,
+    "computer": 88,
+    "gender": "Male"
+  },
+  {
+    "id": 7,
+    "name": "mr pdaveeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "mathematics": 100,
+    "english": 100,
+    "science": 100,
+    "computer": 100,
+    "gender": "Male"
+  }
+]
